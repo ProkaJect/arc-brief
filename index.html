@@ -4,41 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ARC Scents — Brief parfums</title>
+<title>ARC Scents — Tes odeurs</title>
 <style>
-:root{--creme:#FAEFDB;--dense:#F3E7CF;--vert:#143A28;--appui:#2F5C47;--sauge:#A7B2A4;--brun:#6B6258;--filet:#DDD0B6;--laiton:#8C6A3F}
+:root{--creme:#FAEFDB;--dense:#F3E7CF;--vert:#143A28;--appui:#2F5C47;--sauge:#A7B2A4;--brun:#6B6258;--filet:#DDD0B6;--laiton:#8C6A3F;--rouge:#8a3b2e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--creme);color:var(--vert);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
-header{padding:22px 18px 6px;max-width:640px;margin:auto}
-h1{font:600 22px/1.2 Georgia,serif;letter-spacing:.04em;margin:0 0 4px}
-header p{margin:0;color:var(--brun);font-size:14px}
-main{max-width:640px;margin:auto;padding:6px 14px 120px}
+header{padding:22px 18px 4px;max-width:640px;margin:auto}
+h1{font:600 22px/1.2 Georgia,serif;letter-spacing:.03em;margin:0 0 6px}
+header p{margin:0 0 4px;color:var(--brun);font-size:14px}
+main{max-width:640px;margin:auto;padding:6px 14px 110px}
 section{background:#fff8ec;border:1px solid var(--filet);border-radius:16px;padding:16px;margin:14px 0}
 h2{font-size:16px;margin:0 0 4px}
-.aide{color:var(--brun);font-size:13px;margin:0 0 12px}
+.aide{color:var(--brun);font-size:13.5px;margin:0 0 12px}
+.astuce{background:var(--dense);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--brun);margin:0 0 12px}
 input[type=text],textarea{width:100%;border:1px solid var(--filet);border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--vert)}
-textarea{min-height:90px;resize:vertical}
+textarea{min-height:80px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--sauge);background:#fff;border-radius:999px;min-height:42px;padding:9px 14px;font:inherit;font-size:14px;color:var(--vert)}
+.chip{border:1px solid var(--sauge);background:#fff;border-radius:999px;min-height:42px;padding:8px 13px;font:inherit;font-size:14px;color:var(--vert)}
 .chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
-.chip.non.on{background:#8a3b2e;border-color:#8a3b2e}
-.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--dense);gap:10px}
-.row:last-child{border-bottom:0}
-.row .lab{flex:1}
-.row .lab small{display:block;color:var(--brun);font-size:12px}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--sauge);background:#fff;font-size:20px;color:var(--vert)}
-.step b{min-width:22px;text-align:center;font-size:17px}
-.total{position:sticky;top:8px;z-index:2;background:var(--vert);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}
-.total.ok{background:var(--appui)}.total.trop{background:#8a3b2e}
-.tri{display:flex;gap:8px}
-.tri button{border:1px solid var(--sauge);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;color:var(--vert)}
-.tri button.on{background:var(--vert);color:#fff;border-color:var(--vert)}
-.tri button.on.n{background:#8a3b2e;border-color:#8a3b2e}
+.non .chip.on{background:var(--rouge);border-color:var(--rouge)}
+.sous{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--laiton);margin:14px 0 8px}
+.cache{display:none}
+.lien{background:none;border:0;color:var(--appui);text-decoration:underline;font:inherit;font-size:14px;padding:8px 0}
 footer{position:fixed;left:0;right:0;bottom:0;background:var(--creme);border-top:1px solid var(--filet);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;border-radius:14px;padding:14px;font:600 17px/1 inherit;background:var(--vert);color:#fff}
 #fin{display:none}
-#fin pre{white-space:pre-wrap;font-family:inherit;line-height:1.5;background:#fff;border:1px solid var(--filet);border-radius:12px;padding:12px;font-size:13px}
+.fam{display:flex;align-items:center;gap:10px;margin:8px 0}
+.fam b{min-width:150px;font-size:14px}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--dense);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--appui)}
+.lex{font-size:13.5px;color:#4f483f;margin:4px 0 10px}
+#res{white-space:pre-wrap;background:#fff;border:1px solid var(--filet);border-radius:12px;padding:12px;font-size:13px;line-height:1.5}
 .btns{display:grid;gap:10px;margin-top:12px}
 .btns button,.btns a{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font:600 15px/1 inherit;border:1px solid var(--vert);color:var(--vert);background:#fff}
 .btns .p{background:var(--vert);color:#fff}
@@ -46,60 +42,95 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
 </head>
 <body>
 <header>
-  <h1>ARC Scents · Brief parfums</h1>
-  <p>2 minutes. Tout est facultatif sauf ton prénom. Réponds à l'instinct.</p>
+  <h1>Tes odeurs à toi</h1>
+  <p>Pas besoin de connaître le parfum. On parle de souvenirs, de lieux, de matières, de moments.</p>
+  <p>Réponds à l'instinct, avec tes mots. Environ 3 minutes.</p>
 </header>
 
 <main id="form">
   <section>
-    <h2>1. Ton prénom</h2>
+    <h2>Ton prénom</h2>
     <input type="text" id="nom" placeholder="Prénom" autocomplete="given-name">
   </section>
 
   <section>
-    <h2>2. Les 5 senteurs déjà appréciées</h2>
-    <p class="aide">On les garde dans la sélection ?</p>
-    <div id="favs"></div>
+    <h2>1. Sans réfléchir…</h2>
+    <p class="aide">Quelle odeur te fait du bien, dans la vie de tous les jours ? La première qui te vient.</p>
+    <div class="astuce">Ex. : « le pain chaud le matin », « la peau après la plage », « le pull de ma grand-mère ».</div>
+    <textarea id="spont" placeholder="La première odeur qui te vient…"></textarea>
+    <button class="lien" id="voirIdees">Besoin d'idées ? Voir des exemples</button>
+    <div id="idees" class="cache">
+      <div class="sous">Touche celles que tu aimes</div>
+      <div class="chips" data-g="odeurs"></div>
+    </div>
   </section>
 
   <section>
-    <h2>3. Répartis 15 parfums</h2>
-    <p class="aide">Combien de références pour chaque famille, sur 15 au total ? Laisse à 0 ce que tu ne veux pas.</p>
-    <div class="total" id="total"><span>Total</span><span id="totv">0 / 15</span></div>
-    <div id="dirs"></div>
+    <h2>2. Un endroit où tu te sens bien</h2>
+    <p class="aide">Si nos locaux devaient sentir comme un lieu, ce serait…</p>
+    <div class="chips" data-g="lieux"></div>
+    <input type="text" id="lieuLibre" placeholder="Un autre lieu ? (facultatif)" style="margin-top:10px">
   </section>
 
   <section>
-    <h2>4. Des ambiances qui te parlent</h2>
-    <p class="aide">Touche celles que tu aimerais retrouver.</p>
-    <div class="chips" id="amb"></div>
+    <h2>3. Une matière à toucher</h2>
+    <p class="aide">Les odeurs ont une texture. Laquelle te ressemble ?</p>
+    <div class="chips" data-g="matieres"></div>
   </section>
 
   <section>
-    <h2>5. À éviter absolument</h2>
-    <p class="aide">Déjà noté : odeurs trop vertes, agrumes intenses.</p>
-    <div class="chips" id="evit"></div>
+    <h2>4. Un moment, une saison</h2>
+    <div class="chips" data-g="moments"></div>
   </section>
 
   <section>
-    <h2>6. Intensité souhaitée</h2>
-    <div class="chips" id="int"></div>
+    <h2>5. Une couleur</h2>
+    <p class="aide">De quelle couleur serait l'odeur idéale ?</p>
+    <div class="chips" data-g="couleurs"></div>
   </section>
 
   <section>
-    <h2>7. Avec tes mots</h2>
-    <p class="aide">L'odeur idéale pour nos espaces. Ex. : « bord de mer le matin », « linge propre et doux ».</p>
-    <textarea id="libre" placeholder="Écris librement…"></textarea>
+    <h2>6. Ce que tu veux ressentir en entrant</h2>
+    <div class="chips" data-g="emotions"></div>
+  </section>
+
+  <section>
+    <h2>7. Ce que tu ne supportes pas</h2>
+    <p class="aide">Les odeurs qui te dérangent, même hors parfum.</p>
+    <div class="chips non" data-g="rejets"></div>
+    <input type="text" id="rejetLibre" placeholder="Autre chose ? (facultatif)" style="margin-top:10px">
+  </section>
+
+  <section>
+    <h2>8. Quelle présence ?</h2>
+    <div class="chips" data-g="intensite"></div>
+  </section>
+
+  <section>
+    <h2>9. Celles qu'on a déjà senties</h2>
+    <p class="aide">Si tu les as senties : laquelle t'a marqué et pourquoi, avec tes mots ? (Cocoon n°1, Cocoon n°4, Blue sky, Delicacy, Néroli)</p>
+    <textarea id="connues" placeholder="Ex. : Blue sky, ça m'a fait penser à…"></textarea>
+  </section>
+
+  <section>
+    <h2>10. Termine la phrase</h2>
+    <p class="aide">« En entrant chez nous, j'aimerais qu'on se dise… »</p>
+    <textarea id="phrase" placeholder="…"></textarea>
   </section>
 </main>
 
 <main id="fin">
   <section>
-    <h2>Merci !</h2>
-    <p class="aide">Envoie ce résumé à Chaï (WhatsApp, SMS ou mail).</p>
-    <pre id="res"></pre>
+    <h2>Merci ! Voici ce que racontent tes choix</h2>
+    <p class="aide">En langage de parfumeur, tes réponses évoquent surtout :</p>
+    <div id="fams"></div>
+    <div id="lexique"></div>
+  </section>
+  <section>
+    <h2>Envoie-le à Chaï</h2>
+    <div id="res"></div>
     <div class="btns">
-      <button class="p" id="share">Envoyer</button>
+      <button class="p" id="share">Envoyer (WhatsApp, SMS…)</button>
       <button id="copy">Copier le texte</button>
       <a id="mail" href="#">Envoyer par mail</a>
       <button id="back">Modifier mes réponses</button>
@@ -107,66 +138,87 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
   </section>
 </main>
 
-<footer id="foot"><button id="go">Terminer</button></footer>
+<footer id="foot"><button id="go">Voir mon profil olfactif</button></footer>
 
 <script>
-const FAVS=["Cocoon n°1","Cocoon n°4","Blue sky","Delicacy","Néroli"];
-const DIRS=[["Propre / linge frais","savon, coton, frais doux"],["Floral","fleurs blanches, rose, pivoine"],["Poudré","doux, iris, cosmétique"],["Boisé","cèdre, bois clairs"],["Aquatique / marin","air marin, eau fraîche"],["Fruité","fruits doux, pêche, poire"],["Oriental / ambré","chaud, enveloppant, vanille ambrée"],["Gourmand","vanille, caramel, sucré"],["Thé / aromatique doux","thé blanc, notes herbacées légères"],["Musqué / cocooning","musc blanc, peau, cachemire"]];
-const AMB=["Spa / bien-être","Linge propre","Bord de mer","Vacances","Maison cosy","Hôtel chic","Jardin fleuri","Forêt après la pluie","Boutique élégante","Thé de l'après-midi"];
-const EVIT=["Gingembre","Santal","Épicé","Lavande","Lait de riz","Pâte d'amande","Concombre","Citron","Trop sucré","Fumé / cuir","Menthe"];
-const INT=["Légère, discrète","Moyenne","Marquée, qu'on remarque"];
-const st={favs:{},dirs:{},amb:new Set(),evit:new Set(),int:""};
-const $=s=>document.querySelector(s);
-const K="arc-brief-v1";
+const FAM={
+ propre:["Propre / musqué","l'odeur du linge propre, du savon, d'une peau douce"],
+ poudre:["Poudré","doux et enveloppant comme un talc, un rouge à lèvres, l'iris"],
+ floral:["Floral","les fleurs : rose, pivoine, muguet"],
+ blanc:["Fleurs blanches","jasmin, fleur d'oranger, tubéreuse : solaire et lumineux"],
+ marin:["Aquatique / marin","l'air de la mer, l'eau fraîche, l'ozone après l'orage"],
+ fruite:["Fruité","fruits mûrs et doux : pêche, poire, figue, baies"],
+ gourmand:["Gourmand","ce qui se mange : vanille, caramel, café, chocolat"],
+ ambre:["Ambré / oriental","chaud, profond et enveloppant : ambre, résines, vanille sombre"],
+ boise:["Boisé","bois clairs ou fumés : cèdre, bois de cheminée, crayon"],
+ vert:["Vert / aromatique","herbe coupée, feuilles, menthe, plantes aromatiques"],
+ agrume:["Hespéridé (agrumes)","pétillant et frais : citron, bergamote, orange"],
+ epice:["Épicé","poivre, cannelle, cardamome : chaud et piquant"],
+ cuir:["Cuir / fumé","sac en cuir neuf, feu de bois, encens"],
+ the:["Thé","thé vert ou blanc : frais, calme et élégant"],
+ mousse:["Chypré / sous-bois","mousse, terre humide, forêt après la pluie"]
+};
+const G={
+ odeurs:[["Pain chaud","gourmand"],["Café","gourmand"],["Vanille","gourmand ambre"],["Chocolat chaud","gourmand"],["Caramel","gourmand"],["Linge qui sèche au soleil","propre"],["Savon de Marseille","propre"],["Talc de bébé","poudre propre"],["Crème pour les mains","poudre propre"],["Peau après la plage","marin blanc"],["Crème solaire","blanc gourmand"],["Air marin","marin"],["Pluie sur le bitume chaud","marin mousse"],["Herbe coupée","vert"],["Feuille de tomate","vert"],["Menthe fraîche","vert"],["Rose du jardin","floral"],["Muguet","floral"],["Jasmin le soir","blanc"],["Fleur d'oranger","blanc"],["Lilas","floral"],["Pêche bien mûre","fruite"],["Figue","fruite vert"],["Framboise","fruite"],["Poire","fruite"],["Zeste d'orange","agrume"],["Bergamote / Earl Grey","agrume the"],["Thé vert","the"],["Bois de cheminée","boise cuir"],["Crayon à papier","boise"],["Vieux livres","boise poudre"],["Sac en cuir neuf","cuir"],["Encens d'église","cuir ambre"],["Cannelle","epice gourmand"],["Poivre","epice"],["Forêt après la pluie","mousse boise"],["Pins au soleil","boise vert"],["Bougie parfumée","ambre"],["Rouge à lèvres","poudre floral"],["Coton propre","propre"]],
+ lieux:[["🧖 Spa, hammam","propre blanc the"],["🏖️ Plage le matin","marin"],["🌲 Forêt de pins","boise vert"],["🌿 Jardin méditerranéen","vert agrume floral"],["🏔️ Chalet en hiver","boise ambre gourmand"],["☕ Café-boulangerie","gourmand"],["🏨 Grand hôtel chic","floral boise poudre"],["🛍️ Boutique de luxe","cuir poudre boise"],["🏡 Maison de famille","poudre gourmand propre"],["🌸 Fleuriste","floral blanc"],["🍑 Verger en été","fruite"],["🕌 Souk, épices","epice ambre"],["🛏️ Draps propres","propre"],["📚 Bibliothèque","boise poudre cuir"],["🍵 Salon de thé","the floral"],["🌧️ Sous-bois humide","mousse"]],
+ matieres:[["Coton","propre"],["Cachemire","poudre ambre"],["Soie","blanc poudre"],["Velours","ambre floral"],["Lin","propre vert"],["Bois brut","boise"],["Pierre fraîche","marin mousse"],["Cuir","cuir"],["Peau","propre ambre"],["Papier","boise poudre"],["Sable chaud","ambre blanc"],["Eau","marin"]],
+ moments:[["Matin d'été","agrume marin vert"],["Après-midi au soleil","blanc fruite"],["Soirée d'hiver","ambre gourmand boise"],["Printemps","floral vert"],["Automne pluvieux","mousse boise"],["Dimanche matin","propre gourmand"],["Vacances","marin blanc fruite"],["Noël","epice gourmand ambre"]],
+ couleurs:[["⚪ Blanc","propre"],["🟡 Crème","poudre gourmand"],["🔵 Bleu clair","marin"],["🟢 Vert d'eau","vert the"],["🌸 Rose poudré","poudre floral"],["🟠 Pêche","fruite"],["🟨 Doré","ambre blanc"],["🟤 Brun","boise cuir"],["🟣 Lilas","floral poudre"],["⚫ Noir","cuir ambre"]],
+ emotions:[["Calme, apaisé","propre the poudre"],["Accueilli, comme chez soi","gourmand poudre"],["Énergie, fraîcheur","agrume marin vert"],["Élégance","floral boise cuir"],["Propreté, hygiène","propre"],["Chaleur, réconfort","ambre gourmand"],["Évasion, voyage","marin epice blanc"],["Concentration","the boise"],["Joie, légèreté","fruite floral"],["Nature","vert mousse boise"]],
+ rejets:[["Trop sucré","gourmand"],["Odeur verte, herbe","vert"],["Agrumes forts, citron","agrume"],["Épices fortes","epice"],["Lavande","vert"],["Encens, fumée","cuir"],["Désodorisant de voiture",""],["Odeur de médicament",""],["Trop « parfum de mamie »","poudre"],["Patchouli, terre","mousse"],["Musc trop lourd","ambre"],["Fleurs trop entêtantes","blanc"],["Gingembre","epice"],["Santal","boise"],["Noix de coco",""],["Concombre","vert"]],
+ intensite:[["Chuchotée, à peine perçue",""],["Présente sans s'imposer",""],["Affirmée, qu'on remarque",""]]
+};
+const ONE=new Set(["intensite"]);
+const st={sel:{}};for(const g in G)st.sel[g]=new Set();
+const TX=["nom","spont","lieuLibre","rejetLibre","connues","phrase"];
+const $=s=>document.querySelector(s);const K="arc-odeurs-v2";
 
 function render(){
-  $("#favs").innerHTML=FAVS.map((f,i)=>`<div class="row"><div class="lab">${f}</div><div class="tri">
-   <button data-f="${i}" data-v="oui" class="${st.favs[f]=='oui'?'on':''}">Oui</button>
-   <button data-f="${i}" data-v="bof" class="${st.favs[f]=='bof'?'on':''}">Bof</button>
-   <button data-f="${i}" data-v="non" class="n ${st.favs[f]=='non'?'on':''}">Non</button></div></div>`).join("");
-  $("#dirs").innerHTML=DIRS.map(([d,s],i)=>`<div class="row"><div class="lab">${d}<small>${s}</small></div>
-   <div class="step"><button data-d="${i}" data-s="-1" aria-label="moins">−</button><b>${st.dirs[d]||0}</b><button data-d="${i}" data-s="1" aria-label="plus">+</button></div></div>`).join("");
-  const chips=(id,arr,set,cls="")=>$(id).innerHTML=arr.map(a=>`<button class="chip ${cls} ${set.has(a)?'on':''}" data-c="${id}" data-v="${a}">${a}</button>`).join("");
-  chips("#amb",AMB,st.amb); chips("#evit",EVIT,st.evit,"non");
-  $("#int").innerHTML=INT.map(a=>`<button class="chip ${st.int==a?'on':''}" data-i="${a}">${a}</button>`).join("");
-  const t=Object.values(st.dirs).reduce((a,b)=>a+b,0);
-  $("#totv").textContent=`${t} / 15`+(t<15?` · reste ${15-t}`:t>15?` · ${t-15} de trop`:" ✓");
-  $("#total").className="total"+(t==15?" ok":t>15?" trop":"");
+  document.querySelectorAll(".chips[data-g]").forEach(c=>{const g=c.dataset.g;
+    c.innerHTML=G[g].map(([l])=>`<button class="chip ${st.sel[g].has(l)?'on':''}" data-g="${g}" data-v="${l.replace(/"/g,'&quot;')}">${l}</button>`).join("")});
   save();
 }
-function save(){try{localStorage.setItem(K,JSON.stringify({...st,amb:[...st.amb],evit:[...st.evit],nom:$("#nom").value,libre:$("#libre").value}))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;st.favs=o.favs||{};st.dirs=o.dirs||{};st.amb=new Set(o.amb||[]);st.evit=new Set(o.evit||[]);st.int=o.int||"";$("#nom").value=o.nom||"";$("#libre").value=o.libre||""}catch(e){}}
+function save(){try{const o={};for(const g in st.sel)o[g]=[...st.sel[g]];TX.forEach(t=>o[t]=$("#"+t).value);localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;for(const g in st.sel)st.sel[g]=new Set(o[g]||[]);TX.forEach(t=>$("#"+t).value=o[t]||"");if(st.sel.odeurs.size)$("#idees").classList.remove("cache")}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("button.chip");if(!b)return;const g=b.dataset.g,v=b.dataset.v,s=st.sel[g];
+  if(s.has(v))s.delete(v);else{if(ONE.has(g))s.clear();s.add(v)}render()});
+TX.forEach(t=>$("#"+t).addEventListener("input",save));
+$("#voirIdees").onclick=()=>{$("#idees").classList.toggle("cache")};
 
-document.addEventListener("click",e=>{
-  const b=e.target.closest("button");if(!b)return;
-  if(b.dataset.f!==undefined){const f=FAVS[b.dataset.f];st.favs[f]=st.favs[f]==b.dataset.v?"":b.dataset.v;render()}
-  else if(b.dataset.d!==undefined){const d=DIRS[b.dataset.d][0];st.dirs[d]=Math.max(0,Math.min(15,(st.dirs[d]||0)+ +b.dataset.s));render()}
-  else if(b.dataset.c){const set=b.dataset.c=="#amb"?st.amb:st.evit;set.has(b.dataset.v)?set.delete(b.dataset.v):set.add(b.dataset.v);render()}
-  else if(b.dataset.i){st.int=st.int==b.dataset.i?"":b.dataset.i;render()}
-});
-$("#nom").addEventListener("input",save);$("#libre").addEventListener("input",save);
-
-function resume(){
-  const nom=$("#nom").value.trim()||"(sans prénom)";
-  const fav=FAVS.map(f=>`${f}: ${st.favs[f]||"-"}`).join(" · ");
-  const dirs=DIRS.map(([d])=>[d,st.dirs[d]||0]).filter(x=>x[1]>0).map(([d,n])=>`${d} ${n}`).join(" · ")||"-";
-  const t=Object.values(st.dirs).reduce((a,b)=>a+b,0);
-  return `BRIEF ARC SCENTS — ${nom}
-Favoris : ${fav}
-Répartition (${t}/15) : ${dirs}
-Ambiances : ${[...st.amb].join(", ")||"-"}
-À éviter : ${[...st.evit].join(", ")||"-"}
-Intensité : ${st.int||"-"}
-Mes mots : ${$("#libre").value.trim()||"-"}`;
+function profil(){
+  const sc={};for(const k in FAM)sc[k]=0;
+  for(const g in G){if(g=="rejets"||g=="intensite")continue;
+    G[g].forEach(([l,f])=>{if(st.sel[g].has(l))f.split(" ").filter(Boolean).forEach(k=>sc[k]+=1)})}
+  G.rejets.forEach(([l,f])=>{if(st.sel.rejets.has(l))f.split(" ").filter(Boolean).forEach(k=>sc[k]-=2)});
+  return Object.entries(sc).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5);
+}
+function resume(top){
+  const L=g=>[...st.sel[g]].map(x=>x.replace(/^[^\p{L}«]+/u,"")).join(", ")||"-";const v=t=>$("#"+t).value.trim()||"-";
+  return `ODEURS ARC SCENTS — ${v("nom")}
+Spontané : ${v("spont")}
+Odeurs aimées : ${L("odeurs")}
+Lieux : ${L("lieux")}${$("#lieuLibre").value.trim()?" + "+v("lieuLibre"):""}
+Matières : ${L("matieres")}
+Moments : ${L("moments")}
+Couleurs : ${L("couleurs")}
+Ressenti voulu : ${L("emotions")}
+Rejets : ${L("rejets")}${$("#rejetLibre").value.trim()?" + "+v("rejetLibre"):""}
+Présence : ${L("intensite")}
+Déjà senties : ${v("connues")}
+Phrase : ${v("phrase")}
+Profil calculé : ${top.map(([k,n])=>FAM[k][0]+" ("+n+")").join(", ")||"-"}`;
 }
 $("#go").onclick=()=>{
-  if(!$("#nom").value.trim()){$("#nom").focus();$("#nom").placeholder="Prénom (obligatoire)";return}
-  const r=resume();$("#res").textContent=r;
-  $("#mail").href="mailto:contact@arc-scents.fr?subject="+encodeURIComponent("Brief parfums — "+$("#nom").value.trim())+"&body="+encodeURIComponent(r);
-  $("#form").style.display="none";$("#foot").style.display="none";$("#fin").style.display="block";scrollTo(0,0)};
-$("#back").onclick=()=>{$("#fin").style.display="none";$("#form").style.display="block";$("#foot").style.display="block"};
-$("#share").onclick=async()=>{const r=resume();if(navigator.share){try{await navigator.share({text:r})}catch(e){}}else{await navigator.clipboard.writeText(r);$("#share").textContent="Copié ✓"}};
-$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(resume());$("#copy").textContent="Copié ✓"}catch(e){}};
+  if(!$("#nom").value.trim()){$("#nom").focus();$("#nom").placeholder="Prénom (obligatoire)";scrollTo(0,0);return}
+  const top=profil();const max=top.length?top[0][1]:1;
+  $("#fams").innerHTML=top.length?top.map(([k,n])=>`<div class="fam"><b>${FAM[k][0]}</b><div class="bar"><i style="width:${Math.round(n/max*100)}%"></i></div></div>`).join(""):"<p class='aide'>Pas assez de choix pour dessiner un profil, mais tes mots suffisent.</p>";
+  $("#lexique").innerHTML=top.map(([k])=>`<p class="lex"><b>${FAM[k][0]}</b> : ${FAM[k][1]}.</p>`).join("");
+  const r=resume(top);$("#res").textContent=r;
+  $("#mail").href="mailto:contact@arc-scents.fr?subject="+encodeURIComponent("Mes odeurs — "+$("#nom").value.trim())+"&body="+encodeURIComponent(r);
+  $("#form").style.display="none";$("#foot").style.display="none";document.querySelector("header").style.display="none";$("#fin").style.display="block";scrollTo(0,0)};
+$("#back").onclick=()=>{document.querySelector("header").style.display="block";$("#fin").style.display="none";$("#form").style.display="block";$("#foot").style.display="block"};
+$("#share").onclick=async()=>{const r=$("#res").textContent;if(navigator.share){try{await navigator.share({text:r})}catch(e){}}else{try{await navigator.clipboard.writeText(r);$("#share").textContent="Copié ✓"}catch(e){}}};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#res").textContent);$("#copy").textContent="Copié ✓"}catch(e){}};
 load();render();
 </script>
 </body>
