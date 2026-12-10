@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ARC Scents — Brief parfums</title>
+<style>
+:root{--creme:#FAEFDB;--dense:#F3E7CF;--vert:#143A28;--appui:#2F5C47;--sauge:#A7B2A4;--brun:#6B6258;--filet:#DDD0B6;--laiton:#8C6A3F}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--creme);color:var(--vert);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+header{padding:22px 18px 6px;max-width:640px;margin:auto}
+h1{font:600 22px/1.2 Georgia,serif;letter-spacing:.04em;margin:0 0 4px}
+header p{margin:0;color:var(--brun);font-size:14px}
+main{max-width:640px;margin:auto;padding:6px 14px 120px}
+section{background:#fff8ec;border:1px solid var(--filet);border-radius:16px;padding:16px;margin:14px 0}
+h2{font-size:16px;margin:0 0 4px}
+.aide{color:var(--brun);font-size:13px;margin:0 0 12px}
+input[type=text],textarea{width:100%;border:1px solid var(--filet);border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--vert)}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--sauge);background:#fff;border-radius:999px;min-height:42px;padding:9px 14px;font:inherit;font-size:14px;color:var(--vert)}
+.chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.chip.non.on{background:#8a3b2e;border-color:#8a3b2e}
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--dense);gap:10px}
+.row:last-child{border-bottom:0}
+.row .lab{flex:1}
+.row .lab small{display:block;color:var(--brun);font-size:12px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--sauge);background:#fff;font-size:20px;color:var(--vert)}
+.step b{min-width:22px;text-align:center;font-size:17px}
+.total{position:sticky;top:8px;z-index:2;background:var(--vert);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:14px;display:flex;justify-content:space-between}
+.total.ok{background:var(--appui)}.total.trop{background:#8a3b2e}
+.tri{display:flex;gap:8px}
+.tri button{border:1px solid var(--sauge);background:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-size:14px;color:var(--vert)}
+.tri button.on{background:var(--vert);color:#fff;border-color:var(--vert)}
+.tri button.on.n{background:#8a3b2e;border-color:#8a3b2e}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--creme);border-top:1px solid var(--filet);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;border-radius:14px;padding:14px;font:600 17px/1 inherit;background:var(--vert);color:#fff}
+#fin{display:none}
+#fin pre{white-space:pre-wrap;font-family:inherit;line-height:1.5;background:#fff;border:1px solid var(--filet);border-radius:12px;padding:12px;font-size:13px}
+.btns{display:grid;gap:10px;margin-top:12px}
+.btns button,.btns a{display:block;text-align:center;text-decoration:none;border-radius:12px;padding:14px;font:600 15px/1 inherit;border:1px solid var(--vert);color:var(--vert);background:#fff}
+.btns .p{background:var(--vert);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>ARC Scents · Brief parfums</h1>
+  <p>2 minutes. Tout est facultatif sauf ton prénom. Réponds à l'instinct.</p>
+</header>
+
+<main id="form">
+  <section>
+    <h2>1. Ton prénom</h2>
+    <input type="text" id="nom" placeholder="Prénom" autocomplete="given-name">
+  </section>
+
+  <section>
+    <h2>2. Les 5 senteurs déjà appréciées</h2>
+    <p class="aide">On les garde dans la sélection ?</p>
+    <div id="favs"></div>
+  </section>
+
+  <section>
+    <h2>3. Répartis 15 parfums</h2>
+    <p class="aide">Combien de références pour chaque famille, sur 15 au total ? Laisse à 0 ce que tu ne veux pas.</p>
+    <div class="total" id="total"><span>Total</span><span id="totv">0 / 15</span></div>
+    <div id="dirs"></div>
+  </section>
+
+  <section>
+    <h2>4. Des ambiances qui te parlent</h2>
+    <p class="aide">Touche celles que tu aimerais retrouver.</p>
+    <div class="chips" id="amb"></div>
+  </section>
+
+  <section>
+    <h2>5. À éviter absolument</h2>
+    <p class="aide">Déjà noté : odeurs trop vertes, agrumes intenses.</p>
+    <div class="chips" id="evit"></div>
+  </section>
+
+  <section>
+    <h2>6. Intensité souhaitée</h2>
+    <div class="chips" id="int"></div>
+  </section>
+
+  <section>
+    <h2>7. Avec tes mots</h2>
+    <p class="aide">L'odeur idéale pour nos espaces. Ex. : « bord de mer le matin », « linge propre et doux ».</p>
+    <textarea id="libre" placeholder="Écris librement…"></textarea>
+  </section>
+</main>
+
+<main id="fin">
+  <section>
+    <h2>Merci !</h2>
+    <p class="aide">Envoie ce résumé à Chaï (WhatsApp, SMS ou mail).</p>
+    <pre id="res"></pre>
+    <div class="btns">
+      <button class="p" id="share">Envoyer</button>
+      <button id="copy">Copier le texte</button>
+      <a id="mail" href="#">Envoyer par mail</a>
+      <button id="back">Modifier mes réponses</button>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"><button id="go">Terminer</button></footer>
+
+<script>
+const FAVS=["Cocoon n°1","Cocoon n°4","Blue sky","Delicacy","Néroli"];
+const DIRS=[["Propre / linge frais","savon, coton, frais doux"],["Floral","fleurs blanches, rose, pivoine"],["Poudré","doux, iris, cosmétique"],["Boisé","cèdre, bois clairs"],["Aquatique / marin","air marin, eau fraîche"],["Fruité","fruits doux, pêche, poire"],["Oriental / ambré","chaud, enveloppant, vanille ambrée"],["Gourmand","vanille, caramel, sucré"],["Thé / aromatique doux","thé blanc, notes herbacées légères"],["Musqué / cocooning","musc blanc, peau, cachemire"]];
+const AMB=["Spa / bien-être","Linge propre","Bord de mer","Vacances","Maison cosy","Hôtel chic","Jardin fleuri","Forêt après la pluie","Boutique élégante","Thé de l'après-midi"];
+const EVIT=["Gingembre","Santal","Épicé","Lavande","Lait de riz","Pâte d'amande","Concombre","Citron","Trop sucré","Fumé / cuir","Menthe"];
+const INT=["Légère, discrète","Moyenne","Marquée, qu'on remarque"];
+const st={favs:{},dirs:{},amb:new Set(),evit:new Set(),int:""};
+const $=s=>document.querySelector(s);
+const K="arc-brief-v1";
+
+function render(){
+  $("#favs").innerHTML=FAVS.map((f,i)=>`<div class="row"><div class="lab">${f}</div><div class="tri">
+   <button data-f="${i}" data-v="oui" class="${st.favs[f]=='oui'?'on':''}">Oui</button>
+   <button data-f="${i}" data-v="bof" class="${st.favs[f]=='bof'?'on':''}">Bof</button>
+   <button data-f="${i}" data-v="non" class="n ${st.favs[f]=='non'?'on':''}">Non</button></div></div>`).join("");
+  $("#dirs").innerHTML=DIRS.map(([d,s],i)=>`<div class="row"><div class="lab">${d}<small>${s}</small></div>
+   <div class="step"><button data-d="${i}" data-s="-1" aria-label="moins">−</button><b>${st.dirs[d]||0}</b><button data-d="${i}" data-s="1" aria-label="plus">+</button></div></div>`).join("");
+  const chips=(id,arr,set,cls="")=>$(id).innerHTML=arr.map(a=>`<button class="chip ${cls} ${set.has(a)?'on':''}" data-c="${id}" data-v="${a}">${a}</button>`).join("");
+  chips("#amb",AMB,st.amb); chips("#evit",EVIT,st.evit,"non");
+  $("#int").innerHTML=INT.map(a=>`<button class="chip ${st.int==a?'on':''}" data-i="${a}">${a}</button>`).join("");
+  const t=Object.values(st.dirs).reduce((a,b)=>a+b,0);
+  $("#totv").textContent=`${t} / 15`+(t<15?` · reste ${15-t}`:t>15?` · ${t-15} de trop`:" ✓");
+  $("#total").className="total"+(t==15?" ok":t>15?" trop":"");
+  save();
+}
+function save(){try{localStorage.setItem(K,JSON.stringify({...st,amb:[...st.amb],evit:[...st.evit],nom:$("#nom").value,libre:$("#libre").value}))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;st.favs=o.favs||{};st.dirs=o.dirs||{};st.amb=new Set(o.amb||[]);st.evit=new Set(o.evit||[]);st.int=o.int||"";$("#nom").value=o.nom||"";$("#libre").value=o.libre||""}catch(e){}}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.f!==undefined){const f=FAVS[b.dataset.f];st.favs[f]=st.favs[f]==b.dataset.v?"":b.dataset.v;render()}
+  else if(b.dataset.d!==undefined){const d=DIRS[b.dataset.d][0];st.dirs[d]=Math.max(0,Math.min(15,(st.dirs[d]||0)+ +b.dataset.s));render()}
+  else if(b.dataset.c){const set=b.dataset.c=="#amb"?st.amb:st.evit;set.has(b.dataset.v)?set.delete(b.dataset.v):set.add(b.dataset.v);render()}
+  else if(b.dataset.i){st.int=st.int==b.dataset.i?"":b.dataset.i;render()}
+});
+$("#nom").addEventListener("input",save);$("#libre").addEventListener("input",save);
+
+function resume(){
+  const nom=$("#nom").value.trim()||"(sans prénom)";
+  const fav=FAVS.map(f=>`${f}: ${st.favs[f]||"-"}`).join(" · ");
+  const dirs=DIRS.map(([d])=>[d,st.dirs[d]||0]).filter(x=>x[1]>0).map(([d,n])=>`${d} ${n}`).join(" · ")||"-";
+  const t=Object.values(st.dirs).reduce((a,b)=>a+b,0);
+  return `BRIEF ARC SCENTS — ${nom}
+Favoris : ${fav}
+Répartition (${t}/15) : ${dirs}
+Ambiances : ${[...st.amb].join(", ")||"-"}
+À éviter : ${[...st.evit].join(", ")||"-"}
+Intensité : ${st.int||"-"}
+Mes mots : ${$("#libre").value.trim()||"-"}`;
+}
+$("#go").onclick=()=>{
+  if(!$("#nom").value.trim()){$("#nom").focus();$("#nom").placeholder="Prénom (obligatoire)";return}
+  const r=resume();$("#res").textContent=r;
+  $("#mail").href="mailto:contact@arc-scents.fr?subject="+encodeURIComponent("Brief parfums — "+$("#nom").value.trim())+"&body="+encodeURIComponent(r);
+  $("#form").style.display="none";$("#foot").style.display="none";$("#fin").style.display="block";scrollTo(0,0)};
+$("#back").onclick=()=>{$("#fin").style.display="none";$("#form").style.display="block";$("#foot").style.display="block"};
+$("#share").onclick=async()=>{const r=resume();if(navigator.share){try{await navigator.share({text:r})}catch(e){}}else{await navigator.clipboard.writeText(r);$("#share").textContent="Copié ✓"}};
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(resume());$("#copy").textContent="Copié ✓"}catch(e){}};
+load();render();
+</script>
+</body>
+</html>
