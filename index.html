@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ARC Scents — Tes odeurs</title>
+<title>ARC Scents — Comité parfums</title>
 <style>
 :root{--creme:#FAEFDB;--dense:#F3E7CF;--vert:#143A28;--appui:#2F5C47;--sauge:#A7B2A4;--brun:#6B6258;--filet:#DDD0B6;--laiton:#8C6A3F;--rouge:#8a3b2e}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -42,9 +42,9 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
 </head>
 <body>
 <header>
-  <h1>Tes odeurs à toi</h1>
-  <p>Pas besoin de connaître le parfum. On parle de souvenirs, de lieux, de matières, de moments.</p>
-  <p>Réponds à l'instinct, avec tes mots. Environ 3 minutes.</p>
+  <h1>Comité ARC Scents · nos parfums</h1>
+  <p>Objectif : choisir ensemble les senteurs que nous proposerons à nos clients : audioprothésistes, opticiens, boutiques de mode femme et homme, et tout commerce qui reçoit du public.</p>
+  <p>Pas besoin de connaître le parfum : parle avec tes mots, de souvenirs, de lieux, de sensations. Environ 4 minutes.</p>
 </header>
 
 <main id="form">
@@ -55,8 +55,8 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
 
   <section>
     <h2>1. Sans réfléchir…</h2>
-    <p class="aide">Quelle odeur te fait du bien, dans la vie de tous les jours ? La première qui te vient.</p>
-    <div class="astuce">Ex. : « le pain chaud le matin », « la peau après la plage », « le pull de ma grand-mère ».</div>
+    <p class="aide">Une boutique, un hôtel, un lieu où l'odeur t'a marqué en bien. Ou simplement une odeur qui te fait du bien. La première qui te vient.</p>
+    <div class="astuce">Ex. : « l'entrée d'un grand hôtel », « une boutique de vêtements qui sentait le coton propre », « la peau après la plage ».</div>
     <textarea id="spont" placeholder="La première odeur qui te vient…"></textarea>
     <button class="lien" id="voirIdees">Besoin d'idées ? Voir des exemples</button>
     <div id="idees" class="cache">
@@ -66,8 +66,8 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
   </section>
 
   <section>
-    <h2>2. Un endroit où tu te sens bien</h2>
-    <p class="aide">Si nos locaux devaient sentir comme un lieu, ce serait…</p>
+    <h2>2. Un lieu qui t'inspire</h2>
+    <p class="aide">L'ambiance qu'on aimerait recréer chez nos clients ressemble à…</p>
     <div class="chips" data-g="lieux"></div>
     <input type="text" id="lieuLibre" placeholder="Un autre lieu ? (facultatif)" style="margin-top:10px">
   </section>
@@ -90,31 +90,45 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
   </section>
 
   <section>
-    <h2>6. Ce que tu veux ressentir en entrant</h2>
+    <h2>6. Ce que le client doit ressentir en entrant</h2>
+    <p class="aide">Chez nos clients, en franchissant la porte.</p>
     <div class="chips" data-g="emotions"></div>
   </section>
 
   <section>
-    <h2>7. Ce que tu ne supportes pas</h2>
-    <p class="aide">Les odeurs qui te dérangent, même hors parfum.</p>
+    <h2>7. Univers par univers</h2>
+    <p class="aide">Un mot, une image ou une odeur pour chaque type de commerce. Facultatif : remplis ceux qui t'inspirent.</p>
+    <div class="sous">Audioprothésiste, opticien (santé)</div>
+    <input type="text" id="uSante" placeholder="Ex. : propre, rassurant, lumineux…">
+    <div class="sous">Boutique de mode femme</div>
+    <input type="text" id="uFemme" placeholder="Ex. : fleur blanche, soie, élégant…">
+    <div class="sous">Boutique de mode homme</div>
+    <input type="text" id="uHomme" placeholder="Ex. : bois, cuir, chemise propre…">
+    <div class="sous">Autres commerces qui reçoivent du public</div>
+    <input type="text" id="uAccueil" placeholder="Ex. : agence, cabinet, hôtel, salon de coiffure…">
+  </section>
+
+  <section>
+    <h2>8. Ce qu'il faut éviter chez un client</h2>
+    <p class="aide">Les odeurs qui dérangent, même hors parfum. Pense aux clients et au personnel qui y passent la journée.</p>
     <div class="chips non" data-g="rejets"></div>
     <input type="text" id="rejetLibre" placeholder="Autre chose ? (facultatif)" style="margin-top:10px">
   </section>
 
   <section>
-    <h2>8. Quelle présence ?</h2>
+    <h2>9. Quelle présence en boutique ?</h2>
     <div class="chips" data-g="intensite"></div>
   </section>
 
   <section>
-    <h2>9. Celles qu'on a déjà senties</h2>
+    <h2>10. Celles qu'on a déjà senties</h2>
     <p class="aide">Si tu les as senties : laquelle t'a marqué et pourquoi, avec tes mots ? (Cocoon n°1, Cocoon n°4, Blue sky, Delicacy, Néroli)</p>
     <textarea id="connues" placeholder="Ex. : Blue sky, ça m'a fait penser à…"></textarea>
   </section>
 
   <section>
-    <h2>10. Termine la phrase</h2>
-    <p class="aide">« En entrant chez nous, j'aimerais qu'on se dise… »</p>
+    <h2>11. Termine la phrase</h2>
+    <p class="aide">« Un client qui entre dans une boutique parfumée par ARC Scents doit se dire… »</p>
     <textarea id="phrase" placeholder="…"></textarea>
   </section>
 </main>
@@ -122,7 +136,7 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
 <main id="fin">
   <section>
     <h2>Merci ! Voici ce que racontent tes choix</h2>
-    <p class="aide">En langage de parfumeur, tes réponses évoquent surtout :</p>
+    <p class="aide">En langage de parfumeur, tes réponses orientent la sélection vers :</p>
     <div id="fams"></div>
     <div id="lexique"></div>
   </section>
@@ -160,18 +174,18 @@ const FAM={
 };
 const G={
  odeurs:[["Pain chaud","gourmand"],["Café","gourmand"],["Vanille","gourmand ambre"],["Chocolat chaud","gourmand"],["Caramel","gourmand"],["Linge qui sèche au soleil","propre"],["Savon de Marseille","propre"],["Talc de bébé","poudre propre"],["Crème pour les mains","poudre propre"],["Peau après la plage","marin blanc"],["Crème solaire","blanc gourmand"],["Air marin","marin"],["Pluie sur le bitume chaud","marin mousse"],["Herbe coupée","vert"],["Feuille de tomate","vert"],["Menthe fraîche","vert"],["Rose du jardin","floral"],["Muguet","floral"],["Jasmin le soir","blanc"],["Fleur d'oranger","blanc"],["Lilas","floral"],["Pêche bien mûre","fruite"],["Figue","fruite vert"],["Framboise","fruite"],["Poire","fruite"],["Zeste d'orange","agrume"],["Bergamote / Earl Grey","agrume the"],["Thé vert","the"],["Bois de cheminée","boise cuir"],["Crayon à papier","boise"],["Vieux livres","boise poudre"],["Sac en cuir neuf","cuir"],["Encens d'église","cuir ambre"],["Cannelle","epice gourmand"],["Poivre","epice"],["Forêt après la pluie","mousse boise"],["Pins au soleil","boise vert"],["Bougie parfumée","ambre"],["Rouge à lèvres","poudre floral"],["Coton propre","propre"]],
- lieux:[["🧖 Spa, hammam","propre blanc the"],["🏖️ Plage le matin","marin"],["🌲 Forêt de pins","boise vert"],["🌿 Jardin méditerranéen","vert agrume floral"],["🏔️ Chalet en hiver","boise ambre gourmand"],["☕ Café-boulangerie","gourmand"],["🏨 Grand hôtel chic","floral boise poudre"],["🛍️ Boutique de luxe","cuir poudre boise"],["🏡 Maison de famille","poudre gourmand propre"],["🌸 Fleuriste","floral blanc"],["🍑 Verger en été","fruite"],["🕌 Souk, épices","epice ambre"],["🛏️ Draps propres","propre"],["📚 Bibliothèque","boise poudre cuir"],["🍵 Salon de thé","the floral"],["🌧️ Sous-bois humide","mousse"]],
+ lieux:[["🏨 Hall de grand hôtel","floral boise poudre"],["🧖 Spa","propre blanc the"],["🛍️ Boutique de luxe","cuir poudre boise"],["🖼️ Galerie d'art","boise poudre"],["🏬 Concept store","the agrume boise"],["💐 Fleuriste","floral blanc"],["🏖️ Plage le matin","marin"],["🌲 Forêt de pins","boise vert"],["🌿 Jardin méditerranéen","vert agrume floral"],["🍵 Salon de thé","the floral"],["☕ Café élégant","gourmand boise"],["📚 Bibliothèque","boise poudre cuir"],["✈️ Salon d'aéroport","boise propre cuir"],["🏔️ Chalet en hiver","boise ambre gourmand"],["🧺 Linge propre","propre"],["🌧️ Sous-bois humide","mousse"]],
  matieres:[["Coton","propre"],["Cachemire","poudre ambre"],["Soie","blanc poudre"],["Velours","ambre floral"],["Lin","propre vert"],["Bois brut","boise"],["Pierre fraîche","marin mousse"],["Cuir","cuir"],["Peau","propre ambre"],["Papier","boise poudre"],["Sable chaud","ambre blanc"],["Eau","marin"]],
  moments:[["Matin d'été","agrume marin vert"],["Après-midi au soleil","blanc fruite"],["Soirée d'hiver","ambre gourmand boise"],["Printemps","floral vert"],["Automne pluvieux","mousse boise"],["Dimanche matin","propre gourmand"],["Vacances","marin blanc fruite"],["Noël","epice gourmand ambre"]],
  couleurs:[["⚪ Blanc","propre"],["🟡 Crème","poudre gourmand"],["🔵 Bleu clair","marin"],["🟢 Vert d'eau","vert the"],["🌸 Rose poudré","poudre floral"],["🟠 Pêche","fruite"],["🟨 Doré","ambre blanc"],["🟤 Brun","boise cuir"],["🟣 Lilas","floral poudre"],["⚫ Noir","cuir ambre"]],
- emotions:[["Calme, apaisé","propre the poudre"],["Accueilli, comme chez soi","gourmand poudre"],["Énergie, fraîcheur","agrume marin vert"],["Élégance","floral boise cuir"],["Propreté, hygiène","propre"],["Chaleur, réconfort","ambre gourmand"],["Évasion, voyage","marin epice blanc"],["Concentration","the boise"],["Joie, légèreté","fruite floral"],["Nature","vert mousse boise"]],
- rejets:[["Trop sucré","gourmand"],["Odeur verte, herbe","vert"],["Agrumes forts, citron","agrume"],["Épices fortes","epice"],["Lavande","vert"],["Encens, fumée","cuir"],["Désodorisant de voiture",""],["Odeur de médicament",""],["Trop « parfum de mamie »","poudre"],["Patchouli, terre","mousse"],["Musc trop lourd","ambre"],["Fleurs trop entêtantes","blanc"],["Gingembre","epice"],["Santal","boise"],["Noix de coco",""],["Concombre","vert"]],
- intensite:[["Chuchotée, à peine perçue",""],["Présente sans s'imposer",""],["Affirmée, qu'on remarque",""]]
+ emotions:[["Rassuré, en confiance","propre poudre the"],["Calme, détendu","propre the poudre"],["Bien accueilli","gourmand poudre floral"],["Propreté, soin","propre"],["Élégance, haut de gamme","floral boise cuir"],["Envie de rester, de flâner","ambre gourmand boise"],["Fraîcheur, énergie","marin agrume vert"],["Modernité","the boise marin"],["Évasion","marin blanc epice"],["Nature","vert mousse boise"],["Univers féminin","floral blanc poudre"],["Univers masculin","boise cuir epice"]],
+ rejets:[["Produit ménager, javel",""],["Trop entêtant sur la journée",""],["Trop « maison », bougie",""],["Trop sucré","gourmand"],["Odeur verte, herbe","vert"],["Agrumes forts, citron","agrume"],["Épices fortes","epice"],["Lavande","vert"],["Encens, fumée","cuir"],["Désodorisant de voiture",""],["Odeur de médicament",""],["Trop « parfum de mamie »","poudre"],["Patchouli, terre","mousse"],["Musc trop lourd","ambre"],["Fleurs trop entêtantes","blanc"],["Gingembre","epice"],["Santal","boise"],["Noix de coco",""],["Concombre","vert"]],
+ intensite:[["Discrète, perçue en entrant",""],["Présente sans s'imposer",""],["Signature affirmée, qu'on remarque",""]]
 };
 const ONE=new Set(["intensite"]);
 const st={sel:{}};for(const g in G)st.sel[g]=new Set();
-const TX=["nom","spont","lieuLibre","rejetLibre","connues","phrase"];
-const $=s=>document.querySelector(s);const K="arc-odeurs-v2";
+const TX=["nom","spont","lieuLibre","rejetLibre","connues","phrase","uSante","uFemme","uHomme","uAccueil"];
+const $=s=>document.querySelector(s);const K="arc-comite-v3";
 
 function render(){
   document.querySelectorAll(".chips[data-g]").forEach(c=>{const g=c.dataset.g;
@@ -194,14 +208,18 @@ function profil(){
 }
 function resume(top){
   const L=g=>[...st.sel[g]].map(x=>x.replace(/^[^\p{L}«]+/u,"")).join(", ")||"-";const v=t=>$("#"+t).value.trim()||"-";
-  return `ODEURS ARC SCENTS — ${v("nom")}
+  return `COMITÉ ARC SCENTS — ${v("nom")}
 Spontané : ${v("spont")}
 Odeurs aimées : ${L("odeurs")}
 Lieux : ${L("lieux")}${$("#lieuLibre").value.trim()?" + "+v("lieuLibre"):""}
 Matières : ${L("matieres")}
 Moments : ${L("moments")}
 Couleurs : ${L("couleurs")}
-Ressenti voulu : ${L("emotions")}
+Ressenti client : ${L("emotions")}
+Santé (audio, optique) : ${v("uSante")}
+Mode femme : ${v("uFemme")}
+Mode homme : ${v("uHomme")}
+Autres commerces : ${v("uAccueil")}
 Rejets : ${L("rejets")}${$("#rejetLibre").value.trim()?" + "+v("rejetLibre"):""}
 Présence : ${L("intensite")}
 Déjà senties : ${v("connues")}
@@ -214,7 +232,7 @@ $("#go").onclick=()=>{
   $("#fams").innerHTML=top.length?top.map(([k,n])=>`<div class="fam"><b>${FAM[k][0]}</b><div class="bar"><i style="width:${Math.round(n/max*100)}%"></i></div></div>`).join(""):"<p class='aide'>Pas assez de choix pour dessiner un profil, mais tes mots suffisent.</p>";
   $("#lexique").innerHTML=top.map(([k])=>`<p class="lex"><b>${FAM[k][0]}</b> : ${FAM[k][1]}.</p>`).join("");
   const r=resume(top);$("#res").textContent=r;
-  $("#mail").href="mailto:contact@arc-scents.fr?subject="+encodeURIComponent("Mes odeurs — "+$("#nom").value.trim())+"&body="+encodeURIComponent(r);
+  $("#mail").href="mailto:contact@arc-scents.fr?subject="+encodeURIComponent("Comité parfums — "+$("#nom").value.trim())+"&body="+encodeURIComponent(r);
   $("#form").style.display="none";$("#foot").style.display="none";document.querySelector("header").style.display="none";$("#fin").style.display="block";scrollTo(0,0)};
 $("#back").onclick=()=>{document.querySelector("header").style.display="block";$("#fin").style.display="none";$("#form").style.display="block";$("#foot").style.display="block"};
 $("#share").onclick=async()=>{const r=$("#res").textContent;if(navigator.share){try{await navigator.share({text:r})}catch(e){}}else{try{await navigator.clipboard.writeText(r);$("#share").textContent="Copié ✓"}catch(e){}}};
