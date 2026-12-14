@@ -23,6 +23,10 @@ textarea{min-height:80px;resize:vertical}
 .chip{border:1px solid var(--sauge);background:#fff;border-radius:999px;min-height:42px;padding:8px 13px;font:inherit;font-size:14px;color:var(--vert)}
 .chip.on{background:var(--vert);border-color:var(--vert);color:#fff}
 .non .chip.on{background:var(--rouge);border-color:var(--rouge)}
+.paire{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;margin:10px 0}
+.paire button{border:1px solid var(--sauge);background:#fff;border-radius:10px;min-height:44px;padding:6px 8px;font:inherit;font-size:13.5px;color:var(--vert)}
+.paire button.on{background:var(--vert);border-color:var(--vert);color:#fff}
+.paire .mid{font-size:12px;min-width:56px}
 .sous{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--laiton);margin:14px 0 8px}
 .cache{display:none}
 .lien{background:none;border:0;color:var(--appui);text-decoration:underline;font:inherit;font-size:14px;padding:8px 0}
@@ -116,18 +120,36 @@ footer button{display:block;width:100%;max-width:640px;margin:auto;border:0;bord
   </section>
 
   <section>
-    <h2>9. Quelle présence en boutique ?</h2>
+    <h2>9. Affiner : plutôt l'un ou l'autre ?</h2>
+    <p class="aide">Pour l'odeur idéale chez nos clients. Touche le côté qui te ressemble, ou « Les deux ».</p>
+    <div id="paires"></div>
+  </section>
+
+  <section>
+    <h2>10. Si tu dis « propre »…</h2>
+    <p class="aide">Quel propre ? Ils sont très différents pour un parfumeur. Choisis 1 ou 2.</p>
+    <div class="chips" data-g="propres"></div>
+  </section>
+
+  <section>
+    <h2>11. Un parfum ou un lieu qui sent « juste »</h2>
+    <p class="aide">Un parfum que tu portes ou que tu aimes sur quelqu'un, une marque de bougie, un hôtel, une boutique… Même approximatif. C'est la meilleure boussole pour la parfumeuse.</p>
+    <input type="text" id="refs" placeholder="Ex. : l'entrée de tel hôtel, tel parfum, tel savon…">
+  </section>
+
+  <section>
+    <h2>12. Quelle présence en boutique ?</h2>
     <div class="chips" data-g="intensite"></div>
   </section>
 
   <section>
-    <h2>10. Celles qu'on a déjà senties</h2>
+    <h2>13. Celles qu'on a déjà senties</h2>
     <p class="aide">Si tu les as senties : laquelle t'a marqué et pourquoi, avec tes mots ? (Cocoon n°1, Cocoon n°4, Blue sky, Delicacy, Néroli)</p>
     <textarea id="connues" placeholder="Ex. : Blue sky, ça m'a fait penser à…"></textarea>
   </section>
 
   <section>
-    <h2>11. Termine la phrase</h2>
+    <h2>14. Termine la phrase</h2>
     <p class="aide">« Un client qui entre dans une boutique parfumée par ARC Scents doit se dire… »</p>
     <textarea id="phrase" placeholder="…"></textarea>
   </section>
@@ -182,19 +204,22 @@ const G={
  rejets:[["Produit ménager, javel",""],["Trop entêtant sur la journée",""],["Trop « maison », bougie",""],["Trop sucré","gourmand"],["Odeur verte, herbe","vert"],["Agrumes forts, citron","agrume"],["Épices fortes","epice"],["Lavande","vert"],["Encens, fumée","cuir"],["Désodorisant de voiture",""],["Odeur de médicament",""],["Trop « parfum de mamie »","poudre"],["Patchouli, terre","mousse"],["Musc trop lourd","ambre"],["Fleurs trop entêtantes","blanc"],["Gingembre","epice"],["Santal","boise"],["Noix de coco",""],["Concombre","vert"]],
  intensite:[["Discrète, perçue en entrant",""],["Présente sans s'imposer",""],["Signature affirmée, qu'on remarque",""]]
 };
-const ONE=new Set(["intensite"]);
+G.propres=[["Savon, mousse de bain","propre"],["Linge sorti de la machine, lessive","propre"],["Coton sec, chemise repassée","propre"],["Peau propre, musc doux","propre ambre"],["Talc, poudre de riz","poudre"],["Eau fraîche, air pur, ozone","marin"],["Draps d'hôtel, blanc net","propre blanc"],["Crème hydratante","poudre gourmand"]];
+const PAIRES=[["Frais","Chaud"],["Transparent, léger","Enveloppant, crémeux"],["Sec","Doux, légèrement sucré"],["Lumineux, solaire","Feutré, ombré"],["Naturel, brut","Sophistiqué, travaillé"],["Classique, intemporel","Moderne, inattendu"],["Féminin","Masculin"]];
+const ONE=new Set(["intensite"]);st_p={};
 const st={sel:{}};for(const g in G)st.sel[g]=new Set();
-const TX=["nom","spont","lieuLibre","rejetLibre","connues","phrase","uSante","uFemme","uHomme","uAccueil"];
-const $=s=>document.querySelector(s);const K="arc-comite-v3";
+const TX=["nom","spont","lieuLibre","rejetLibre","connues","phrase","uSante","uFemme","uHomme","uAccueil","refs"];
+const $=s=>document.querySelector(s);const K="arc-comite-v4";
 
-function render(){
+function renderP(){const el=document.querySelector('#paires');if(!el)return;el.innerHTML=PAIRES.map(([a,b],i)=>`<div class="paire"><button data-p="${i}" data-s="a" class="${st_p[a]==a?'on':''}">${a}</button><button class="mid ${st_p[a]=='='?'on':''}" data-p="${i}" data-s="=">Les deux</button><button data-p="${i}" data-s="b" class="${st_p[a]==b?'on':''}">${b}</button></div>`).join('')}
+function render(){renderP();
   document.querySelectorAll(".chips[data-g]").forEach(c=>{const g=c.dataset.g;
     c.innerHTML=G[g].map(([l])=>`<button class="chip ${st.sel[g].has(l)?'on':''}" data-g="${g}" data-v="${l.replace(/"/g,'&quot;')}">${l}</button>`).join("")});
   save();
 }
-function save(){try{const o={};for(const g in st.sel)o[g]=[...st.sel[g]];TX.forEach(t=>o[t]=$("#"+t).value);localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
-function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;for(const g in st.sel)st.sel[g]=new Set(o[g]||[]);TX.forEach(t=>$("#"+t).value=o[t]||"");if(st.sel.odeurs.size)$("#idees").classList.remove("cache")}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest("button.chip");if(!b)return;const g=b.dataset.g,v=b.dataset.v,s=st.sel[g];
+function save(){try{const o={};for(const g in st.sel)o[g]=[...st.sel[g]];TX.forEach(t=>o[t]=$("#"+t).value);o._p=st_p;localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem(K)||"null");if(!o)return;for(const g in st.sel)st.sel[g]=new Set(o[g]||[]);st_p=o._p||{};TX.forEach(t=>$("#"+t).value=o[t]||"");if(st.sel.odeurs.size)$("#idees").classList.remove("cache")}catch(e){}}
+document.addEventListener("click",e=>{const pb=e.target.closest("button[data-p]");if(pb){const [a,b]=PAIRES[pb.dataset.p];const v=pb.dataset.s=="a"?a:pb.dataset.s=="b"?b:"=";st_p[a]=st_p[a]==v?"":v;render();return}const b=e.target.closest("button.chip");if(!b)return;const g=b.dataset.g,v=b.dataset.v,s=st.sel[g];
   if(s.has(v))s.delete(v);else{if(ONE.has(g))s.clear();s.add(v)}render()});
 TX.forEach(t=>$("#"+t).addEventListener("input",save));
 $("#voirIdees").onclick=()=>{$("#idees").classList.toggle("cache")};
@@ -221,6 +246,9 @@ Mode femme : ${v("uFemme")}
 Mode homme : ${v("uHomme")}
 Autres commerces : ${v("uAccueil")}
 Rejets : ${L("rejets")}${$("#rejetLibre").value.trim()?" + "+v("rejetLibre"):""}
+Nuances : ${PAIRES.map(([a,b])=>st_p[a]?(st_p[a]=="=")?"les deux ("+a+" / "+b+")":st_p[a]:null).filter(Boolean).join(" · ")||"-"}
+Quel propre : ${L("propres")}
+Références : ${v("refs")}
 Présence : ${L("intensite")}
 Déjà senties : ${v("connues")}
 Phrase : ${v("phrase")}
